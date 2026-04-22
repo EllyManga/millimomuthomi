@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Millimo Muthoni | Advocate of the High Court of Kenya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<style>
+
+/* ── RESET & TOKENS ──────────────────────────────────────────────── */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --plum:     #2d1b3d;
+  --plum2:    #3d2652;
+  --plum3:    #1e1228;
+  --rose:     #c4956a;
+  --rose-lt:  #d8ad89;
+  --rose-dk:  #a8784e;
+  --ivory:    #faf7f2;
+  --cream:    #f3ede3;
+  --warm:     #ede4d6;
+  --lgrey:    #e2dbd0;
+  --grey:     #9a8f85;
+  --text:     #1e1228;
+  --white:    #ffffff;
+  --ff-head:  'Playfair Display', Georgia, serif;
+  --ff-body:  'Outfit', sans-serif;
+  --ease:     cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease2:    cubic-bezier(0.16, 1, 0.3, 1);
+}
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: var(--ff-body);
+  color: var(--text);
+  background: var(--ivory);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+img { display:block; max-width:100%; }
+a { text-decoration:none; color:inherit; }
+ul { list-style:none; }
+
+/* ── UTILITIES ───────────────────────────────────────────────────── */
+.container { max-width:1260px; margin:0 auto; padding:0 52px; }
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--rose);
+  margin-bottom: 22px;
+}
+.section-label::before {
+  content:'';
+  width:30px; height:1px;
+  background: var(--rose);
+}
+.btn-rose {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--rose);
+  color: var(--white);
+  font-family: var(--ff-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 18px 38px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.35s var(--ease);
+  position: relative;
+  overflow: hidden;
+}
+.btn-rose::before {
+  content:'';
+  position:absolute;
+  inset:0;
+  background: var(--plum);
+  transform: translateX(-101%);
+  transition: transform 0.4s var(--ease2);
+}
+.btn-rose:hover { transform: translateY(-3px); box-shadow: 0 14px 36px rgba(196,149,106,0.38); }
+.btn-rose:hover::before { transform: translateX(0); }
+.btn-rose span { position:relative; z-index:1; }
+.btn-rose i { position:relative; z-index:1; }
+.btn-plum {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--plum);
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 18px 38px;
+  transition: all 0.35s var(--ease);
+  cursor: pointer;
+}
+.btn-plum:hover { background: var(--plum2); transform: translateY(-3px); box-shadow: 0 14px 36px rgba(45,27,61,0.3); }
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 17px 36px;
+  border: 1px solid rgba(255,255,255,0.4);
+  transition: all 0.3s var(--ease);
+  cursor: pointer;
+}
+.btn-ghost:hover { border-color: var(--white); background: rgba(255,255,255,0.08); transform: translateY(-2px); }
+.reveal {
+  opacity:0;
+  transform: translateY(36px);
+  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+}
+.reveal.in { opacity:1; transform:none; }
+.reveal-l {
+  opacity:0;
+  transform: translateX(-42px);
+  transition: opacity 0.85s var(--ease), transform 0.85s var(--ease);
+}
+.reveal-l.in { opacity:1; transform:none; }
+.reveal-r {
+  opacity:0;
+  transform: translateX(42px);
+  transition: opacity 0.85s var(--ease), transform 0.85s var(--ease);
+}
+.reveal-r.in { opacity:1; transform:none; }
+
+/* ── NAVBAR ──────────────────────────────────────────────────────── */
+#nav {
+  position: fixed;
+  top:0; left:0; right:0;
+  z-index: 900;
+  padding: 26px 0;
+  transition: all 0.45s var(--ease);
+}
+#nav.stuck {
+  background: rgba(45,27,61,0.96);
+  backdrop-filter: blur(14px);
+  padding: 14px 0;
+  box-shadow: 0 2px 40px rgba(0,0,0,0.22);
+}
+#nav .container { display:flex; align-items:center; justify-content:space-between; }
+.nav-logo {
+  display:flex; flex-direction:column; line-height:1;
+}
+.nav-logo .nl { font-family:var(--ff-head); font-size:22px; font-weight:700; color:var(--white); letter-spacing:0.04em; }
+.nav-logo .ns { font-size:8.5px; letter-spacing:0.24em; text-transform:uppercase; color:var(--rose-lt); margin-top:4px; }
+.nav-links { display:flex; align-items:center; gap:38px; }
+.nav-links a {
+  font-size:11px; font-weight:500;
+  letter-spacing:0.15em; text-transform:uppercase;
+  color:rgba(255,255,255,0.72);
+  position:relative; transition:color 0.3s;
+}
+.nav-links a::after {
+  content:''; position:absolute;
+  bottom:-4px; left:0; width:0; height:1px;
+  background:var(--rose); transition:width 0.3s var(--ease);
+}
+.nav-links a:hover { color:var(--white); }
+.nav-links a:hover::after { width:100%; }
+.nav-book {
+  background:var(--rose) !important;
+  color:var(--white) !important;
+  padding:11px 22px !important;
+  letter-spacing:0.14em !important;
+  font-size:10.5px !important;
+  font-weight:600 !important;
+  transition:background 0.3s !important;
+}
+.nav-book:hover { background:var(--rose-dk) !important; }
+.nav-book::after { display:none !important; }
+.burger {
+  display:none; flex-direction:column;
+  gap:5px; cursor:pointer; padding:5px;
+}
+.burger span { width:26px; height:2px; background:var(--white); display:block; transition:all 0.3s; }
+.mob-nav {
+  display:none; position:fixed; inset:0;
+  background:var(--plum3); z-index:899;
+  flex-direction:column; align-items:center;
+  justify-content:center; gap:36px;
+}
+.mob-nav.open { display:flex; }
+.mob-nav a { font-family:var(--ff-head); font-size:34px; font-weight:600; color:var(--white); transition:color 0.3s; }
+.mob-nav a:hover { color:var(--rose-lt); }
+.mob-x { position:absolute; top:26px; right:28px; font-size:28px; color:var(--white); cursor:pointer; background:none; border:none; line-height:1; }
+
+/* ── HERO ────────────────────────────────────────────────────────── */
+#hero {
+  min-height: 100vh;
+  background: var(--plum3);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  position: relative;
+}
+.hero-left {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+.hero-left img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 14s ease;
+  transform: scale(1.06);
+  animation: hzoom 14s ease-in-out infinite alternate;
+}
+@keyframes hzoom {
+  from { transform:scale(1.06); }
+  to   { transform:scale(1.13); }
+}
+.hero-left-overlay {
+  position:absolute; inset:0;
+  background: linear-gradient(to right, transparent 60%, var(--plum3) 100%),
+              linear-gradient(to top, rgba(30,18,40,0.7) 0%, transparent 50%);
+}
+.hero-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 140px 72px 80px 60px;
+  position: relative;
+  z-index: 2;
+}
+.hero-right::before {
+  content:'';
+  position:absolute;
+  top:0; bottom:0; left:-1px;
+  width:1px;
+  background: linear-gradient(to bottom, transparent, var(--rose), transparent);
+  opacity:0.4;
+}
+.hero-tag {
+  display:inline-flex; align-items:center; gap:10px;
+  padding:8px 18px;
+  border:1px solid rgba(196,149,106,0.4);
+  margin-bottom:32px;
+  width:fit-content;
+  animation: fu 0.9s var(--ease) 0.2s both;
+}
+.hero-tag span { font-size:10px; font-weight:600; letter-spacing:0.22em; text-transform:uppercase; color:var(--rose-lt); }
+.hero-tag i { font-size:8px; color:var(--rose); }
+.hero-h1 {
+  font-family: var(--ff-head);
+  font-size: clamp(46px, 5.2vw, 82px);
+  font-weight: 900;
+  color: var(--white);
+  line-height: 1.01;
+  letter-spacing: -0.015em;
+  margin-bottom: 26px;
+  animation: fu 1s var(--ease) 0.38s both;
+}
+.hero-h1 em { font-style:italic; color:var(--rose-lt); }
+.hero-desc {
+  font-size: 16.5px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.8;
+  max-width: 440px;
+  margin-bottom: 48px;
+  animation: fu 1s var(--ease) 0.55s both;
+}
+.hero-ctas {
+  display:flex; gap:16px; flex-wrap:wrap;
+  animation: fu 1s var(--ease) 0.7s both;
+}
+.hero-strip {
+  position:absolute;
+  bottom:0; left:0; right:0;
+  padding:22px 72px;
+  background:rgba(196,149,106,0.12);
+  backdrop-filter:blur(8px);
+  border-top:1px solid rgba(196,149,106,0.2);
+  display:flex;
+  gap:48px;
+  align-items:center;
+}
+.hs-item { display:flex; align-items:center; gap:12px; }
+.hs-item i { color:var(--rose); font-size:15px; }
+.hs-item span { font-size:12px; color:rgba(255,255,255,0.62); letter-spacing:0.06em; font-weight:300; }
+@keyframes fu {
+  from { opacity:0; transform:translateY(28px); }
+  to   { opacity:1; transform:none; }
+}
+
+/* ── STATS BAR ───────────────────────────────────────────────────── */
+#stats {
+  background: var(--plum);
+}
+.stats-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  border-left:1px solid rgba(196,149,106,0.15);
+}
+.stat-item {
+  padding:52px 40px;
+  border-right:1px solid rgba(196,149,106,0.15);
+  text-align:center;
+  transition:background 0.3s;
+}
+.stat-item:hover { background:rgba(196,149,106,0.07); }
+.stat-num {
+  font-family:var(--ff-head);
+  font-size:52px; font-weight:700;
+  color:var(--rose-lt);
+  line-height:1;
+  margin-bottom:8px;
+}
+.stat-lbl { font-size:11px; font-weight:500; letter-spacing:0.18em; text-transform:uppercase; color:rgba(255,255,255,0.45); }
+
+/* ── ABOUT ───────────────────────────────────────────────────────── */
+#about {
+  padding:130px 0;
+  background:var(--ivory);
+}
+.about-grid {
+  display:grid;
+  grid-template-columns:1.1fr 1fr;
+  gap:88px;
+  align-items:center;
+}
+.about-text { order:1; }
+.about-text h2 {
+  font-family:var(--ff-head);
+  font-size: clamp(36px, 4vw, 60px);
+  font-weight:700; color:var(--plum);
+  line-height:1.06; margin-bottom:28px;
+}
+.about-text h2 em { font-style:italic; color:var(--rose); }
+.about-text p {
+  font-size:15.5px; font-weight:300;
+  color:#5c5055; line-height:1.9;
+  margin-bottom:20px;
+}
+.about-line { width:52px; height:2px; background:var(--rose); margin:32px 0; }
+.about-quals {
+  margin-top:36px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+.qual-item {
+  display:flex; align-items:center; gap:14px;
+  padding:16px 20px;
+  background:var(--cream);
+  border-left:3px solid var(--rose);
+  transition:transform 0.3s var(--ease), box-shadow 0.3s;
+}
+.qual-item:hover { transform:translateX(5px); box-shadow:4px 0 20px rgba(196,149,106,0.15); }
+.qual-item i { color:var(--rose); font-size:15px; flex-shrink:0; }
+.qual-item span { font-size:13.5px; font-weight:500; color:var(--plum); }
+.about-img-wrap {
+  position:relative;
+  order:2;
+}
+.about-img-wrap img {
+  width:100%;
+  height:640px;
+  object-fit:cover;
+  object-position: top center;
+}
+.about-img-deco {
+  position:absolute;
+  top:-22px; left:-22px;
+  width:140px; height:140px;
+  border:2px solid var(--rose);
+  opacity:0.3;
+  z-index:-1;
+}
+.about-img-deco2 {
+  position:absolute;
+  bottom:-22px; right:-22px;
+  width:200px; height:200px;
+  background:var(--rose);
+  opacity:0.08;
+  z-index:-1;
+}
+.about-tag {
+  position:absolute;
+  bottom:-28px; left:28px;
+  background:var(--plum);
+  padding:26px 32px;
+  display:flex;
+  align-items:center;
+  gap:16px;
+}
+.about-tag .at-ico { font-size:26px; color:var(--rose); }
+.about-tag .at-text .at-t { font-size:12px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--rose-lt); margin-bottom:4px; }
+.about-tag .at-text .at-s { font-size:14px; color:rgba(255,255,255,0.8); font-weight:300; }
+
+/* ── SERVICES ────────────────────────────────────────────────────── */
+#services {
+  padding:130px 0;
+  background:var(--cream);
+}
+.services-head {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:60px;
+  align-items:end;
+  margin-bottom:72px;
+}
+.services-head h2 {
+  font-family:var(--ff-head);
+  font-size:clamp(36px,4.2vw,62px);
+  font-weight:700; color:var(--plum);
+  line-height:1.06;
+}
+.services-head h2 em { font-style:italic; color:var(--rose); }
+.services-head p { font-size:15.5px; color:#5c5055; line-height:1.85; font-weight:300; }
+.services-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:3px;
+  background:var(--lgrey);
+}
+.svc-card {
+  background:var(--white);
+  padding:50px 42px;
+  position:relative;
+  overflow:hidden;
+  cursor:default;
+  transition:all 0.42s var(--ease);
+}
+.svc-card::after {
+  content:'';
+  position:absolute;
+  inset:0;
+  background:var(--plum);
+  transform:translateY(101%);
+  transition:transform 0.45s var(--ease2);
+  z-index:0;
+}
+.svc-card:hover { transform:translateY(-5px); box-shadow:0 18px 52px rgba(45,27,61,0.16); }
+.svc-card:hover::after { transform:translateY(0); }
+.svc-card:hover .svc-ico { color:var(--rose-lt); }
+.svc-card:hover h3 { color:var(--white); }
+.svc-card:hover p { color:rgba(255,255,255,0.6); }
+.svc-card:hover .svc-link { color:var(--rose-lt); opacity:1; }
+.svc-card > * { position:relative; z-index:1; }
+.svc-ico { font-size:30px; color:var(--rose); margin-bottom:28px; display:block; transition:color 0.3s; }
+.svc-card h3 { font-family:var(--ff-head); font-size:23px; font-weight:600; color:var(--plum); margin-bottom:14px; line-height:1.2; transition:color 0.3s; }
+.svc-card p { font-size:14px; color:#6a6070; line-height:1.8; font-weight:300; transition:color 0.3s; }
+.svc-link { display:block; margin-top:26px; font-size:11.5px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:var(--rose); opacity:0.7; transition:opacity 0.3s, color 0.3s; }
+
+/* ── WHY MILLIMO ─────────────────────────────────────────────────── */
+#why {
+  padding:130px 0;
+  background:var(--plum3);
+  position:relative;
+  overflow:hidden;
+}
+#why::after {
+  content:'"';
+  position:absolute;
+  font-family:var(--ff-head);
+  font-size:600px;
+  color:rgba(255,255,255,0.025);
+  right:-60px; top:-80px;
+  line-height:1;
+  pointer-events:none;
+}
+.why-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:88px;
+  align-items:center;
+}
+.why-img {
+  position:relative;
+}
+.why-img img {
+  width:100%;
+  height:580px;
+  object-fit:cover;
+  object-position:top center;
+}
+.why-img-badge {
+  position:absolute;
+  bottom:32px; right:-32px;
+  background:var(--rose);
+  padding:28px 36px;
+  text-align:center;
+}
+.why-img-badge .wn { font-family:var(--ff-head); font-size:46px; font-weight:700; color:var(--white); line-height:1; }
+.why-img-badge .wl { font-size:10px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:rgba(255,255,255,0.8); margin-top:5px; }
+.why-content h2 {
+  font-family:var(--ff-head);
+  font-size:clamp(34px,4vw,58px);
+  font-weight:700; color:var(--white);
+  line-height:1.06; margin-bottom:26px;
+}
+.why-content h2 em { font-style:italic; color:var(--rose-lt); }
+.why-content p { font-size:15.5px; color:rgba(255,255,255,0.6); line-height:1.85; font-weight:300; margin-bottom:18px; }
+.why-list {
+  margin-top:36px;
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+.wl-item {
+  display:flex;
+  align-items:flex-start;
+  gap:16px;
+  padding:20px 24px;
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(196,149,106,0.15);
+  transition:background 0.3s, border-color 0.3s;
+}
+.wl-item:hover { background:rgba(196,149,106,0.1); border-color:rgba(196,149,106,0.35); }
+.wl-item .wli { color:var(--rose); font-size:16px; flex-shrink:0; margin-top:2px; }
+.wl-item div .wlt { font-size:13.5px; font-weight:600; color:var(--white); margin-bottom:4px; }
+.wl-item div .wls { font-size:13px; color:rgba(255,255,255,0.5); font-weight:300; line-height:1.6; }
+
+/* ── TESTIMONIALS ────────────────────────────────────────────────── */
+#testimonials {
+  padding:130px 0;
+  background:var(--ivory);
+}
+.test-head {
+  text-align:center;
+  margin-bottom:72px;
+}
+.test-head h2 {
+  font-family:var(--ff-head);
+  font-size:clamp(36px,4.2vw,62px);
+  font-weight:700; color:var(--plum);
+  line-height:1.06;
+}
+.test-head h2 em { font-style:italic; color:var(--rose); }
+.test-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:28px;
+}
+.test-card {
+  background:var(--white);
+  padding:44px 40px;
+  border-bottom:3px solid transparent;
+  transition:all 0.38s var(--ease);
+  position:relative;
+}
+.test-card:hover { border-bottom-color:var(--rose); transform:translateY(-6px); box-shadow:0 22px 56px rgba(45,27,61,0.1); }
+.test-q {
+  font-family:var(--ff-head);
+  font-size:72px;
+  color:var(--rose);
+  opacity:0.22;
+  line-height:0.8;
+  margin-bottom:16px;
+}
+.test-card p {
+  font-family:var(--ff-head);
+  font-size:18px;
+  font-style:italic;
+  color:var(--plum);
+  line-height:1.7;
+  margin-bottom:32px;
+  font-weight:400;
+}
+.test-footer {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  border-top:1px solid var(--warm);
+  padding-top:22px;
+}
+.test-av {
+  width:48px; height:48px;
+  border-radius:50%;
+  overflow:hidden;
+  flex-shrink:0;
+}
+.test-av img { width:100%; height:100%; object-fit:cover; }
+.test-name { font-size:13.5px; font-weight:600; color:var(--plum); }
+.test-role { font-size:12px; color:var(--grey); margin-top:2px; }
+.test-stars { margin-top:4px; color:var(--rose); font-size:11px; }
+
+/* ── BOOKING / CTA ───────────────────────────────────────────────── */
+#booking {
+  padding:0;
+  background:var(--cream);
+}
+.booking-inner {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+}
+.booking-left {
+  background:var(--plum);
+  padding:100px 72px;
+  position:relative;
+  overflow:hidden;
+}
+.booking-left::before {
+  content:'';
+  position:absolute;
+  width:400px; height:400px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(196,149,106,0.18) 0%, transparent 70%);
+  top:-100px; right:-100px;
+  pointer-events:none;
+}
+.booking-left h2 {
+  font-family:var(--ff-head);
+  font-size:clamp(34px,3.8vw,58px);
+  font-weight:700; color:var(--white);
+  line-height:1.06; margin-bottom:24px;
+}
+.booking-left h2 em { font-style:italic; color:var(--rose-lt); }
+.booking-left p { font-size:15.5px; color:rgba(255,255,255,0.6); line-height:1.85; font-weight:300; margin-bottom:44px; }
+.bl-perks { display:flex; flex-direction:column; gap:14px; margin-bottom:48px; }
+.bl-perk { display:flex; align-items:center; gap:12px; }
+.bl-perk i { color:var(--rose); font-size:13px; }
+.bl-perk span { font-size:13.5px; color:rgba(255,255,255,0.7); font-weight:300; }
+.booking-right {
+  background:var(--white);
+  padding:100px 72px;
+}
+.booking-right h3 {
+  font-family:var(--ff-head);
+  font-size:30px; font-weight:600;
+  color:var(--plum); margin-bottom:36px;
+}
+.f-group { margin-bottom:22px; }
+.f-group label { display:block; font-size:10.5px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:var(--plum); margin-bottom:10px; }
+.f-group input,
+.f-group textarea,
+.f-group select {
+  width:100%;
+  padding:15px 18px;
+  background:var(--ivory);
+  border:1px solid var(--lgrey);
+  font-family:var(--ff-body);
+  font-size:14.5px;
+  color:var(--text);
+  outline:none;
+  transition:border-color 0.3s, box-shadow 0.3s, background 0.3s;
+  font-weight:300;
+  border-radius:0;
+  appearance:none;
+  -webkit-appearance:none;
+}
+.f-group input:focus,
+.f-group textarea:focus,
+.f-group select:focus {
+  border-color:var(--rose);
+  box-shadow:0 0 0 3px rgba(196,149,106,0.14);
+  background:var(--white);
+}
+.f-group textarea { min-height:110px; resize:vertical; }
+.f-row { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+.f-submit { width:100%; margin-top:6px; }
+.f-success { display:none; text-align:center; padding:24px; color:var(--rose); font-size:15px; font-weight:500; }
+.f-success i { font-size:32px; display:block; margin-bottom:12px; }
+
+/* ── CONTACT ─────────────────────────────────────────────────────── */
+#contact {
+  padding:90px 0;
+  background:var(--plum3);
+  border-top:1px solid rgba(196,149,106,0.15);
+}
+.contact-inner {
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:52px;
+  align-items:start;
+}
+.ci-brand .firm-name { font-family:var(--ff-head); font-size:28px; font-weight:700; color:var(--white); }
+.ci-brand .firm-sub { font-size:9px; letter-spacing:0.22em; text-transform:uppercase; color:var(--rose); display:block; margin-top:4px; margin-bottom:20px; }
+.ci-brand p { font-size:13.5px; color:rgba(255,255,255,0.45); line-height:1.85; font-weight:300; margin-bottom:24px; }
+.ci-socials { display:flex; gap:12px; }
+.ci-socials a {
+  width:38px; height:38px;
+  border:1px solid rgba(255,255,255,0.14);
+  display:flex; align-items:center; justify-content:center;
+  color:rgba(255,255,255,0.45); font-size:14px;
+  transition:all 0.3s;
+}
+.ci-socials a:hover { border-color:var(--rose); color:var(--rose); }
+.ci-col h4 { font-size:10px; font-weight:600; letter-spacing:0.22em; text-transform:uppercase; color:var(--rose); margin-bottom:22px; }
+.ci-col ul { display:flex; flex-direction:column; gap:10px; }
+.ci-col ul li a { font-size:14px; color:rgba(255,255,255,0.5); transition:color 0.3s; font-weight:300; }
+.ci-col ul li a:hover { color:var(--white); }
+.ci-detail { display:flex; align-items:flex-start; gap:14px; margin-bottom:20px; }
+.cid-ico { width:40px; height:40px; background:rgba(196,149,106,0.12); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.cid-ico i { font-size:14px; color:var(--rose); }
+.cid-label { font-size:10px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--rose); margin-bottom:4px; }
+.cid-val { font-size:14px; color:rgba(255,255,255,0.65); font-weight:300; }
+.footer-bottom {
+  border-top:1px solid rgba(255,255,255,0.07);
+  padding-top:28px;
+  margin-top:52px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.footer-bottom p { font-size:12px; color:rgba(255,255,255,0.3); font-weight:300; }
+.footer-bottom a { color:var(--rose-lt); transition:color 0.3s; }
+.footer-bottom a:hover { color:var(--white); }
+
+/* ── MAP ─────────────────────────────────────────────────────────── */
+#mapwrap {
+  background:var(--plum3);
+  padding:0 0 0;
+}
+#mapwrap iframe {
+  width:100%;
+  height:280px;
+  border:none;
+  display:block;
+  filter:grayscale(30%) contrast(1.05) brightness(0.9);
+  border-top:1px solid rgba(196,149,106,0.1);
+}
+
+/* ── RESPONSIVE ──────────────────────────────────────────────────── */
+@media (max-width:1100px) {
+  .container { padding:0 32px; }
+  #hero { grid-template-columns:1fr; }
+  .hero-left { height:420px; }
+  .hero-left-overlay { background:linear-gradient(to bottom, transparent 30%, var(--plum3) 100%); }
+  .hero-right { padding:60px 40px 120px; }
+  .hero-strip { padding:22px 40px; flex-wrap:wrap; gap:18px; }
+  .why-grid { gap:56px; }
+  .booking-inner { grid-template-columns:1fr; }
+  .booking-left, .booking-right { padding:72px 52px; }
+  .contact-inner { grid-template-columns:1fr 1fr; }
+}
+@media (max-width:860px) {
+  .about-grid { grid-template-columns:1fr; gap:60px; }
+  .about-img-wrap { order:1; }
+  .about-text { order:2; }
+  .about-img-wrap img { height:480px; }
+  .about-tag { bottom:-20px; }
+  .services-head { grid-template-columns:1fr; gap:20px; }
+  .services-grid { grid-template-columns:repeat(2,1fr); }
+  .why-grid { grid-template-columns:1fr; gap:52px; }
+  .why-img-badge { right:-16px; }
+  .test-grid { grid-template-columns:1fr; max-width:500px; margin:0 auto; }
+  .stats-grid { grid-template-columns:repeat(2,1fr); }
+  .f-row { grid-template-columns:1fr; }
+}
+@media (max-width:660px) {
+  .container { padding:0 22px; }
+  .nav-links { display:none; }
+  .burger { display:flex; }
+  .hero-right { padding:48px 24px 130px; }
+  .hero-strip { padding:18px 24px; }
+  .services-grid { grid-template-columns:1fr; }
+  .booking-left, .booking-right { padding:60px 28px; }
+  .contact-inner { grid-template-columns:1fr; }
+  .why-img img { height:340px; }
+  .about-img-wrap img { height:380px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav id="nav">
+  <div class="container">
+    <a href="#" class="nav-logo">
+      <span class="nl">Millimo Muthoni</span>
+      <span class="ns">Advocate, High Court of Kenya</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#why">My Approach</a></li>
+      <li><a href="#testimonials">Testimonials</a></li>
+      <li><a href="#booking" class="nav-book">Book Consultation</a></li>
+    </ul>
+    <div class="burger" id="burger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile nav -->
+<div class="mob-nav" id="mobNav">
+  <button class="mob-x" id="mobX">&times;</button>
+  <a href="#about" class="mob-link">About</a>
+  <a href="#services" class="mob-link">Services</a>
+  <a href="#why" class="mob-link">My Approach</a>
+  <a href="#testimonials" class="mob-link">Testimonials</a>
+  <a href="#booking" class="mob-link">Book Consultation</a>
+</div>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-left">
+    <img
+      src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=1400&q=80&auto=format&fit=crop&crop=top"
+      alt="Millimo Muthoni, Advocate"
+      loading="eager"
+    />
+    <!-- Override with strong African professional woman image -->
+    <img
+      src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=900&q=85&auto=format&fit=crop&crop=top"
+      alt="Millimo Muthoni, Advocate"
+      loading="eager"
+      style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;"
+    />
+    <div class="hero-left-overlay"></div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-tag">
+      <i class="fa-solid fa-circle"></i>
+      <span>Advocate of the High Court of Kenya</span>
+    </div>
+    <h1 class="hero-h1">
+      Your Rights.<br>
+      <em>Fiercely</em><br>
+      Defended.
+    </h1>
+    <p class="hero-desc">
+      Millimo Muthoni is a seasoned advocate offering sharp, strategic, and compassionate legal counsel across Nairobi and Kenya. From courtrooms to boardrooms — your interests come first.
+    </p>
+    <div class="hero-ctas">
+      <a href="#booking" class="btn-rose"><i class="fa-regular fa-calendar-check"></i> <span>Book a Consultation</span></a>
+      <a href="#services" class="btn-ghost"><i class="fa-solid fa-arrow-right"></i> Explore Services</a>
+    </div>
+    <div class="hero-strip">
+      <div class="hs-item"><i class="fa-solid fa-scale-balanced"></i><span>High Court Advocate</span></div>
+      <div class="hs-item"><i class="fa-solid fa-location-dot"></i><span>Nairobi, Kenya</span></div>
+      <div class="hs-item"><i class="fa-solid fa-shield-halved"></i><span>Confidential &amp; Trusted</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── STATS ── -->
+<section id="stats">
+  <div class="stats-grid">
+    <div class="stat-item reveal">
+      <div class="stat-num" data-target="15" data-suffix="+">15+</div>
+      <div class="stat-lbl">Years Experience</div>
+    </div>
+    <div class="stat-item reveal" style="transition-delay:.1s">
+      <div class="stat-num" data-target="800" data-suffix="+">800+</div>
+      <div class="stat-lbl">Clients Served</div>
+    </div>
+    <div class="stat-item reveal" style="transition-delay:.2s">
+      <div class="stat-num" data-target="97" data-suffix="%">97%</div>
+      <div class="stat-lbl">Case Success Rate</div>
+    </div>
+    <div class="stat-item reveal" style="transition-delay:.3s">
+      <div class="stat-num" data-target="5" data-suffix="">5</div>
+      <div class="stat-lbl">Practice Areas</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text reveal-l">
+        <div class="section-label">About Millimo</div>
+        <h2>Trusted Counsel.<br><em>Real Results.</em><br>Always in Your Corner.</h2>
+        <div class="about-line"></div>
+        <p>Millimo Muthoni is an Advocate of the High Court of Kenya with over 15 years of distinguished practice. She has built her reputation on delivering clear-headed, strategic legal advice that puts the client's best interests at the centre of every decision.</p>
+        <p>Having handled matters ranging from complex commercial disputes to sensitive family law proceedings, Millimo brings a rare combination of legal precision and genuine human empathy to every case she takes on.</p>
+        <div class="about-quals">
+          <div class="qual-item">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span>LLB — University of Nairobi</span>
+          </div>
+          <div class="qual-item">
+            <i class="fa-solid fa-certificate"></i>
+            <span>Advocate of the High Court of Kenya</span>
+          </div>
+          <div class="qual-item">
+            <i class="fa-solid fa-users"></i>
+            <span>Member — Law Society of Kenya</span>
+          </div>
+          <div class="qual-item">
+            <i class="fa-solid fa-award"></i>
+            <span>Certified Arbitrator &amp; Mediator</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-img-wrap reveal-r">
+        <div class="about-img-deco"></div>
+        <div class="about-img-deco2"></div>
+        <img
+          src="https://images.unsplash.com/photo-1590650046871-92c887180603?w=800&q=85&auto=format&fit=crop&crop=top"
+          alt="Millimo Muthoni, Advocate"
+          loading="lazy"
+        />
+        <div class="about-tag">
+          <i class="fa-solid fa-scale-balanced at-ico"></i>
+          <div class="at-text">
+            <div class="at-t">Licensed Practice</div>
+            <div class="at-s">High Court of Kenya</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICES ── -->
+<section id="services">
+  <div class="container">
+    <div class="services-head">
+      <div class="reveal-l">
+        <div class="section-label">What I Offer</div>
+        <h2>Legal Services<br>Tailored to <em>You</em></h2>
+      </div>
+      <p class="reveal-r">Every matter is handled personally. No junior associates, no lost files — just focused, expert advocacy from start to finish.</p>
+    </div>
+    <div class="services-grid">
+      <div class="svc-card reveal">
+        <i class="fa-solid fa-building svc-ico"></i>
+        <h3>Corporate &amp; Commercial Law</h3>
+        <p>Company formation, governance, shareholder agreements, mergers, and regulatory compliance for businesses operating in Kenya.</p>
+        <span class="svc-link"><i class="fa-solid fa-arrow-right"></i> &nbsp;Enquire Now</span>
+      </div>
+      <div class="svc-card reveal" style="transition-delay:.1s">
+        <i class="fa-solid fa-house svc-ico"></i>
+        <h3>Real Estate &amp; Conveyancing</h3>
+        <p>Property transactions, title searches, lease agreements, and land dispute resolution across all major Kenyan jurisdictions.</p>
+        <span class="svc-link"><i class="fa-solid fa-arrow-right"></i> &nbsp;Enquire Now</span>
+      </div>
+      <div class="svc-card reveal" style="transition-delay:.2s">
+        <i class="fa-solid fa-users svc-ico"></i>
+        <h3>Family Law</h3>
+        <p>Divorce, child custody and maintenance, adoption, matrimonial property division, and succession matters handled with care.</p>
+        <span class="svc-link"><i class="fa-solid fa-arrow-right"></i> &nbsp;Enquire Now</span>
+      </div>
+      <div class="svc-card reveal" style="transition-delay:.3s">
+        <i class="fa-solid fa-gavel svc-ico"></i>
+        <h3>Civil Litigation</h3>
+        <p>Representation before the High Court, Magistrates' Courts, and Tribunals in civil, commercial, and employment disputes.</p>
+        <span class="svc-link"><i class="fa-solid fa-arrow-right"></i> &nbsp;Enquire Now</span>
+      </div>
+      <div class="svc-card reveal" style="transition-delay:.4s">
+        <i class="fa-solid fa-file-contract svc-ico"></i>
+        <h3>Contract Drafting &amp; Review</h3>
+        <p>Drafting, reviewing, and negotiating commercial and personal contracts that are legally sound and protect your position.</p>
+        <span class="svc-link"><i class="fa-solid fa-arrow-right"></i> &nbsp;Enquire Now</span>
+      </div>
+      <div class="svc-card reveal" style="transition-delay:.5s">
+        <i class="fa-solid fa-handshake svc-ico"></i>
+        <h3>Mediation &amp; Arbitration</h3>
+        <p>As a certified mediator, Millimo helps parties resolve disputes efficiently, confidentially, and without protracted court battles.</p>
+        <span class="svc-link"><i class="fa-solid fa-arrow-right"></i> &nbsp;Enquire Now</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── WHY MILLIMO ── -->
+<section id="why">
+  <div class="container">
+    <div class="why-grid">
+      <div class="why-img reveal-l">
+        <img
+          src="https://images.unsplash.com/photo-1580894894513-541e068a3e2b?w=800&q=85&auto=format&fit=crop&crop=top"
+          alt="Millimo Muthoni in consultation"
+          loading="lazy"
+        />
+        <div class="why-img-badge">
+          <div class="wn">15</div>
+          <div class="wl">Years of<br>Practice</div>
+        </div>
+      </div>
+      <div class="why-content reveal-r">
+        <div class="section-label">My Approach</div>
+        <h2>Why Clients<br>Choose <em>Millimo</em></h2>
+        <p>Legal challenges are rarely just legal — they are personal, financial, and emotional. Millimo's approach combines rigorous legal strategy with a deeply human understanding of what is at stake for you.</p>
+        <div class="why-list">
+          <div class="wl-item">
+            <i class="fa-solid fa-brain wli"></i>
+            <div>
+              <div class="wlt">Strategic, Not Reactive</div>
+              <div class="wls">Every matter is assessed for risk and opportunity before a single letter is drafted.</div>
+            </div>
+          </div>
+          <div class="wl-item">
+            <i class="fa-solid fa-comment-dots wli"></i>
+            <div>
+              <div class="wlt">Clear, Honest Communication</div>
+              <div class="wls">You will always know exactly where your matter stands — no legal jargon, no surprises.</div>
+            </div>
+          </div>
+          <div class="wl-item">
+            <i class="fa-solid fa-clock wli"></i>
+            <div>
+              <div class="wlt">Responsive &amp; Accessible</div>
+              <div class="wls">Your calls and messages are returned promptly. You are never left wondering.</div>
+            </div>
+          </div>
+          <div class="wl-item">
+            <i class="fa-solid fa-lock wli"></i>
+            <div>
+              <div class="wlt">Complete Confidentiality</div>
+              <div class="wls">Every matter is handled with the highest standard of professional discretion.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section id="testimonials">
+  <div class="container">
+    <div class="test-head reveal">
+      <div class="section-label" style="justify-content:center;">Client Testimonials</div>
+      <h2>What Clients <em>Say</em></h2>
+    </div>
+    <div class="test-grid">
+      <div class="test-card reveal">
+        <div class="test-q">&ldquo;</div>
+        <p>Millimo handled my divorce with incredible professionalism and sensitivity. She fought hard for my children's welfare while keeping things as calm as possible. I could not have asked for better representation.</p>
+        <div class="test-footer">
+          <div class="test-av">
+            <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=100&q=80&auto=format&fit=crop&crop=faces" alt="Client" loading="lazy" />
+          </div>
+          <div>
+            <div class="test-name">Amina Odhiambo</div>
+            <div class="test-role">Nairobi, Kenya</div>
+            <div class="test-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card reveal" style="transition-delay:.12s">
+        <div class="test-q">&ldquo;</div>
+        <p>We engaged Millimo for our company's commercial contracts and property acquisition. Her attention to detail uncovered risks our previous lawyer had entirely missed. Sharp, thorough, and absolutely reliable.</p>
+        <div class="test-footer">
+          <div class="test-av">
+            <img src="https://images.unsplash.com/photo-1506277886164-e25aa3f4ef7f?w=100&q=80&auto=format&fit=crop&crop=faces" alt="Client" loading="lazy" />
+          </div>
+          <div>
+            <div class="test-name">Brian Mutua</div>
+            <div class="test-role">CEO, Mutua Group Ltd</div>
+            <div class="test-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card reveal" style="transition-delay:.24s">
+        <div class="test-q">&ldquo;</div>
+        <p>My land dispute had dragged on for three years before I found Millimo. She resolved it within seven months. Her knowledge of Kenyan property law is exceptional, and she kept me informed every step of the way.</p>
+        <div class="test-footer">
+          <div class="test-av">
+            <img src="https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?w=100&q=80&auto=format&fit=crop&crop=faces" alt="Client" loading="lazy" />
+          </div>
+          <div>
+            <div class="test-name">Grace Wanjiku</div>
+            <div class="test-role">Property Owner, Kiambu</div>
+            <div class="test-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── BOOKING ── -->
+<section id="booking">
+  <div class="booking-inner">
+    <div class="booking-left reveal-l">
+      <div class="section-label" style="color:var(--rose-lt);">Book a Consultation</div>
+      <h2>Ready to Discuss<br>Your <em>Legal Matter?</em></h2>
+      <p>Your first consultation is a confidential, no-obligation conversation about your situation. Millimo will listen carefully and give you an honest assessment of your options — before you commit to anything.</p>
+      <div class="bl-perks">
+        <div class="bl-perk"><i class="fa-solid fa-check-circle"></i><span>Completely confidential</span></div>
+        <div class="bl-perk"><i class="fa-solid fa-check-circle"></i><span>Honest, direct legal assessment</span></div>
+        <div class="bl-perk"><i class="fa-solid fa-check-circle"></i><span>No hidden fees or surprises</span></div>
+        <div class="bl-perk"><i class="fa-solid fa-check-circle"></i><span>In-person or virtual — your choice</span></div>
+        <div class="bl-perk"><i class="fa-solid fa-check-circle"></i><span>Response within 24 hours</span></div>
+      </div>
+      <a href="tel:+254700000000" class="btn-rose">
+        <i class="fa-solid fa-phone"></i>
+        <span>Call Now: +254 700 000 000</span>
+      </a>
+    </div>
+    <div class="booking-right reveal-r">
+      <h3>Send a Booking Request</h3>
+      <form id="bookForm" novalidate>
+        <div class="f-row">
+          <div class="f-group">
+            <label>First Name</label>
+            <input type="text" placeholder="Your first name" required />
+          </div>
+          <div class="f-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Your last name" />
+          </div>
+        </div>
+        <div class="f-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="your@email.com" required />
+        </div>
+        <div class="f-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="+254 700 000 000" />
+        </div>
+        <div class="f-group">
+          <label>Practice Area</label>
+          <select>
+            <option value="">Select area of concern</option>
+            <option>Corporate &amp; Commercial Law</option>
+            <option>Real Estate &amp; Conveyancing</option>
+            <option>Family Law</option>
+            <option>Civil Litigation</option>
+            <option>Contract Drafting &amp; Review</option>
+            <option>Mediation &amp; Arbitration</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="f-group">
+          <label>Brief Description of Your Matter</label>
+          <textarea placeholder="Please describe your legal issue in a few sentences..."></textarea>
+        </div>
+        <button type="submit" class="btn-rose f-submit">
+          <i class="fa-regular fa-paper-plane"></i>
+          <span>Submit Booking Request</span>
+        </button>
+        <div class="f-success" id="fSuccess">
+          <i class="fa-solid fa-circle-check"></i>
+          Thank you! Millimo will be in touch within 24 hours.
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT & FOOTER ── -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <div class="ci-brand reveal">
+        <div class="firm-name">Millimo Muthoni</div>
+        <span class="firm-sub">Advocate, High Court of Kenya</span>
+        <p>Strategic legal counsel for individuals, families, and businesses across Nairobi and Kenya. Trusted. Confidential. Results-driven.</p>
+        <div class="ci-socials">
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        </div>
+      </div>
+      <div class="ci-col reveal" style="transition-delay:.1s">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#about">About Millimo</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#why">My Approach</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="#booking">Book Consultation</a></li>
+        </ul>
+      </div>
+      <div class="ci-col reveal" style="transition-delay:.2s">
+        <h4>Contact Details</h4>
+        <div class="ci-detail">
+          <div class="cid-ico"><i class="fa-solid fa-location-dot"></i></div>
+          <div><div class="cid-label">Office</div><div class="cid-val">Upper Hill, Nairobi, Kenya</div></div>
+        </div>
+        <div class="ci-detail">
+          <div class="cid-ico"><i class="fa-solid fa-phone"></i></div>
+          <div><div class="cid-label">Phone</div><div class="cid-val">+254 700 000 000</div></div>
+        </div>
+        <div class="ci-detail">
+          <div class="cid-ico"><i class="fa-solid fa-envelope"></i></div>
+          <div><div class="cid-label">Email</div><div class="cid-val">info@millimomuthoni.co.ke</div></div>
+        </div>
+        <div class="ci-detail">
+          <div class="cid-ico"><i class="fa-solid fa-clock"></i></div>
+          <div><div class="cid-label">Hours</div><div class="cid-val">Mon – Fri, 8:00 AM – 6:00 PM</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Millimo Muthoni. All rights reserved.</p>
+      <p>Designed by <a href="https://madshaqdigitalpr.com" target="_blank">Madshaq Digital PR Agency</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- Map -->
+<div id="mapwrap">
+  <iframe
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.8188975!2d36.81!3d-1.29!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f10d664b5a83b%3A0x4eee19e4dfcfb1f!2sUpper%20Hill%2C%20Nairobi!5e0!3m2!1sen!2ske!4v1700000000000"
+    allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+    title="Millimo Muthoni Office Location"></iframe>
+</div>
+
+<!-- ── JS ── -->
+<script>
+  // Sticky nav
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('stuck', window.scrollY > 60);
+  });
+
+  // Mobile menu
+  const burger = document.getElementById('burger');
+  const mobNav = document.getElementById('mobNav');
+  const mobX   = document.getElementById('mobX');
+  burger.addEventListener('click', () => mobNav.classList.add('open'));
+  mobX.addEventListener('click', () => mobNav.classList.remove('open'));
+  document.querySelectorAll('.mob-link').forEach(l => l.addEventListener('click', () => mobNav.classList.remove('open')));
+
+  // Scroll reveal
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1, rootMargin: '0px 0px -36px 0px' });
+  document.querySelectorAll('.reveal, .reveal-l, .reveal-r').forEach(el => obs.observe(el));
+
+  // Animated stat counters
+  function runCounter(el) {
+    const target = parseInt(el.dataset.target);
+    const suffix = el.dataset.suffix || '';
+    let start = null;
+    const step = ts => {
+      if (!start) start = ts;
+      const p = Math.min((ts - start) / 1800, 1);
+      el.textContent = Math.floor(p * target).toLocaleString() + suffix;
+      if (p < 1) requestAnimationFrame(step);
+      else el.textContent = target.toLocaleString() + suffix;
+    };
+    requestAnimationFrame(step);
+  }
+  const statObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.stat-num').forEach(runCounter);
+        statObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.stat-item').forEach(el => statObs.observe(el));
+
+  // Form submit
+  document.getElementById('bookForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const btn = this.querySelector('.f-submit');
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Sending...</span>';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.style.display = 'none';
+      document.getElementById('fSuccess').style.display = 'block';
+    }, 1500);
+  });
+</script>
+</body>
+</html>
